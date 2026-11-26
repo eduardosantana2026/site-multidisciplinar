@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestão de Sinistros: Análise de causa via Diagrama de Ishikawa (6M)</title>
+<style>
+:root { --red:#C8102E; --navy:#0B1F3A; --bg:#F3F5F9; --line:#E2E6EE; --mut:#5B6577; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; color:var(--navy); background:var(--bg); line-height:1.45; }
+header { background:var(--navy); color:#fff; padding:28px 32px 24px; border-bottom:6px solid var(--red); }
+header h1 { margin:0 0 6px; font-size:26px; }
+header p { margin:0; color:#C9D3E6; font-size:15px; }
+main { max-width:1500px; margin:0 auto; padding:24px 24px 48px; }
+h2 { font-size:20px; margin:34px 0 12px; padding-left:12px; border-left:6px solid var(--red); }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+.lead { margin:0 0 14px; font-size:15.5px; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-bottom:16px; }
+.kpi { background:#fff; border:1px solid var(--line); border-left:5px solid var(--red); border-radius:10px; padding:12px 14px; display:flex; flex-direction:column; }
+.kpi b { font-size:25px; }
+.kpi span { font-size:13.5px; font-weight:600; }
+.kpi small { color:var(--mut); font-size:12px; }
+.split { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:16px; }
+@media (max-width:1000px) { .split { grid-template-columns:1fr; } }
+.chart { width:100%; height:auto; }
+.chart .ax { font-size:12px; fill:#5B6577; }
+.chart .vl { font-size:11px; fill:#475569; font-weight:600; }
+.chart .vl.g { fill:#047857; }
+.chart .vl.r { fill:#C8102E; }
+.legend { display:flex; flex-wrap:wrap; gap:14px; font-size:12.5px; color:var(--mut); margin-top:6px; }
+.legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+.fishwrap { background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px; overflow-x:auto; }
+.fish { width:100%; min-width:900px; height:auto; display:block; }
+.fish .catlabel { font:700 15px "Segoe UI",system-ui,sans-serif; fill:#fff; letter-spacing:.04em; }
+.fish .head { color:#fff; font:600 15.5px/1.3 "Segoe UI",system-ui,sans-serif; height:100%; display:flex; flex-direction:column; justify-content:center; gap:6px; }
+.fish .head b { font-size:12.5px; letter-spacing:.12em; opacity:.85; }
+.fish .cause { font:14.5px/1.22 "Segoe UI",system-ui,sans-serif; color:var(--navy); height:100%; display:flex; align-items:center; justify-content:flex-end; text-align:right; }
+.fish .cause.prio { font-weight:700; }
+.pill { display:inline-block; font-style:normal; font-weight:700; font-size:11.5px; color:#fff; background:var(--red); border-radius:10px; padding:0 6px; margin-right:5px; line-height:1.5; }
+.note { font-size:12.5px; color:var(--mut); margin:8px 4px 0; }
+.cats { display:grid; grid-template-columns:repeat(auto-fit,minmax(480px,1fr)); gap:16px; }
+@media (max-width:560px) { .cats { grid-template-columns:1fr; } }
+.cat { background:#fff; border:1px solid var(--line); border-top:6px solid var(--c); border-radius:12px; padding:14px 18px 8px; }
+.cat h3 { margin:0 0 6px; color:var(--c); font-size:18px; text-transform:uppercase; letter-spacing:.04em; }
+.cat ul { list-style:none; padding:0; margin:0; }
+.cat li { padding:10px 0; border-top:1px solid var(--line); }
+.cat li:first-child { border-top:0; }
+.ch { display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; }
+.cid { display:inline-block; color:#fff; font-size:11.5px; font-weight:700; padding:1px 7px; border-radius:6px; }
+.cat p { margin:4px 0 6px; font-size:13.5px; color:#26324A; }
+.meta { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12px; }
+.tag { padding:1px 8px; border-radius:10px; font-weight:600; }
+.tag.alto { background:#FDE8EB; color:#9B0B22; }
+.tag.medio { background:#FFF3D6; color:#8A5A00; }
+.tag.ev { background:#DDF5E8; color:#0B6B3A; }
+.tag.evp { background:#E3EEFF; color:#1749A8; }
+.tag.hip { background:#EEE9FB; color:#5B34B5; }
+.src { color:var(--mut); }
+table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:14px; }
+th { background:var(--navy); color:#fff; text-align:left; padding:10px 12px; font-size:13px; }
+td { padding:10px 12px; border-top:1px solid var(--line); vertical-align:top; }
+td.q { font-weight:600; color:#7A0A1E; }
+.why { color:var(--mut); font-size:13px; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media (max-width:900px) { .two { grid-template-columns:1fr; } }
+ul.plain { margin:6px 0 0; padding-left:20px; font-size:14px; }
+ul.plain li { margin-bottom:6px; }
+a { color:#1749A8; }
+footer { font-size:12.5px; color:var(--mut); margin-top:28px; }
+@media print { body { background:#fff; } .cat, .kpi, .card { break-inside:avoid; } header { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gestão de Sinistros: Análise de causa via Diagrama de Ishikawa (6M)</h1>
+  <p>Baixa recuperação dos descontos de sinistros | Política COR-MAN-FRO-04-ANE-02 &nbsp;|&nbsp; Novembro de 2026</p>
+</header>
+<main>
+
+<h2>1. Problema (efeito) e contexto</h2>
+<div class="card">
+  <p class="lead">Entre Jan/2026 e Out/2026 a Uberlândia Refrescos gastou cerca de R$ 392 mil em despesas com sinistros, dos quais cerca de R$ 56 mil deveriam ser descontados dos colaboradores com culpa comprovada, em conformidade com a Política de Gestão de Sinistros (COR-MAN-FRO-04-ANE-02). Desse montante, o saldo a descontar ainda é de R$ 51 mil em Out/2026.</p>
+  <div class="kpis"><div class="kpi"><b>192</b><span>Sinistros ocorridos até Out/2026</span><small>Fonte: Comitê de Sinistros</small></div>
+<div class="kpi"><b>R$ 392 mil</b><span>Custo total de sinistros</span><small>Jan-Out/2026 (192 ocorrências)</small></div>
+<div class="kpi"><b>R$ 56 mil</b><span>A descontar de colaboradores</span><small>Fonte: Contabilidade (Transação FBL3N)</small></div>
+<div class="kpi"><b>R$ 3 mil</b><span>Perdidos em rescisão</span><small>Sem possibilidade de recuperação</small></div>
+<div class="kpi"><b>R$ 51 mil</b><span>Saldo a recuperar em Set/26</span><small>Cerca de 91% do valor total de descontos</small></div>
+<div class="kpi"><b>9,8%</b><span>Recuperado em folha</span><small>R$ 5,8 mil de R$ 59 mil apurados</small></div></div>
+  <div class="split">
+    <div>
+      <strong>Evolução do saldo a descontar (Fev/2026 a Set/2026, em mil R$)</strong>
+      <svg class="chart" viewBox="0 0 760 330" role="img" aria-label="Entrada, desconto e saldo de sinistros, fev a set/2026">
+<line x1="56" x2="740" y1="284.0" y2="284.0" stroke="#E5E7EB"/>
+<text x="48" y="288.0" text-anchor="end" class="ax">0</text>
+<line x1="56" x2="740" y1="237.5" y2="237.5" stroke="#E5E7EB"/>
+<text x="48" y="241.5" text-anchor="end" class="ax">10</text>
+<line x1="56" x2="740" y1="190.9" y2="190.9" stroke="#E5E7EB"/>
+<text x="48" y="194.9" text-anchor="end" class="ax">20</text>
+<line x1="56" x2="740" y1="144.4" y2="144.4" stroke="#E5E7EB"/>
+<text x="48" y="148.4" text-anchor="end" class="ax">30</text>
+<line x1="56" x2="740" y1="97.8" y2="97.8" stroke="#E5E7EB"/>
+<text x="48" y="101.8" text-anchor="end" class="ax">40</text>
+<line x1="56" x2="740" y1="51.3" y2="51.3" stroke="#E5E7EB"/>
+<text x="48" y="55.3" text-anchor="end" class="ax">50</text>
+<text x="48" y="16" text-anchor="end" class="ax">R$ mil</text>
+<rect x="71.1" y="210.5" width="25.6" height="73.5" fill="#94A3B8"/>
+<rect x="100.8" y="279.4" width="25.6" height="4.6" fill="#059669"/>
+<text x="83.9" y="206.5" text-anchor="middle" class="vl">15.8</text>
+<text x="113.6" y="275.4" text-anchor="middle" class="vl g">1.0</text>
+<text x="98.8" y="302" text-anchor="middle" class="ax">Fev</text>
+<rect x="156.6" y="270.0" width="25.6" height="14.0" fill="#94A3B8"/>
+<rect x="186.2" y="283.7" width="25.6" height="0.3" fill="#059669"/>
+<text x="169.4" y="266.0" text-anchor="middle" class="vl">3.0</text>
+<text x="199.1" y="279.7" text-anchor="middle" class="vl g">0.1</text>
+<text x="184.2" y="302" text-anchor="middle" class="ax">Mar</text>
+<rect x="242.1" y="279.3" width="25.6" height="4.7" fill="#94A3B8"/>
+<rect x="271.8" y="284.0" width="25.6" height="0.0" fill="#059669"/>
+<text x="254.9" y="275.3" text-anchor="middle" class="vl">1.0</text>
+<text x="284.6" y="280.0" text-anchor="middle" class="vl g">0.0</text>
+<text x="269.8" y="302" text-anchor="middle" class="ax">Abr</text>
+<rect x="327.6" y="284.0" width="25.6" height="0.0" fill="#94A3B8"/>
+<rect x="357.2" y="284.0" width="25.6" height="0.0" fill="#059669"/>
+<text x="370.1" y="280.0" text-anchor="middle" class="vl g">0.0</text>
+<text x="355.2" y="302" text-anchor="middle" class="ax">Mai</text>
+<rect x="413.1" y="270.0" width="25.6" height="14.0" fill="#94A3B8"/>
+<rect x="442.8" y="284.0" width="25.6" height="0.0" fill="#059669"/>
+<text x="425.9" y="266.0" text-anchor="middle" class="vl">3.0</text>
+<text x="455.6" y="280.0" text-anchor="middle" class="vl g">0.0</text>
+<text x="440.8" y="302" text-anchor="middle" class="ax">Jun</text>
+<rect x="498.6" y="190.4" width="25.6" height="93.6" fill="#94A3B8"/>
+<rect x="528.2" y="278.8" width="25.6" height="5.2" fill="#059669"/>
+<text x="511.4" y="186.4" text-anchor="middle" class="vl">20.1</text>
+<text x="541.1" y="274.8" text-anchor="middle" class="vl g">1.1</text>
+<text x="526.2" y="302" text-anchor="middle" class="ax">Jul</text>
+<rect x="584.1" y="259.6" width="25.6" height="24.4" fill="#94A3B8"/>
+<rect x="613.8" y="277.7" width="25.6" height="6.3" fill="#059669"/>
+<text x="596.9" y="255.6" text-anchor="middle" class="vl">5.2</text>
+<text x="626.6" y="273.7" text-anchor="middle" class="vl g">1.3</text>
+<text x="611.8" y="302" text-anchor="middle" class="ax">Ago</text>
+<rect x="669.6" y="229.1" width="25.6" height="54.9" fill="#94A3B8"/>
+<rect x="699.2" y="272.9" width="25.6" height="11.1" fill="#059669"/>
+<text x="682.4" y="225.1" text-anchor="middle" class="vl">11.8</text>
+<text x="712.1" y="268.9" text-anchor="middle" class="vl g">2.4</text>
+<text x="697.2" y="302" text-anchor="middle" class="ax">Set</text>
+<polyline fill="none" stroke="#C8102E" stroke-width="3" points="98.8,215.0 184.2,201.4 269.8,196.7 355.2,196.7 440.8,182.7 526.2,108.3 611.8,90.1 697.2,46.2"/>
+<circle cx="98.8" cy="215.0" r="4.5" fill="#C8102E"/>
+<text x="108.8" y="231.0" text-anchor="start" class="vl r">14.8</text>
+<circle cx="184.2" cy="201.4" r="4.5" fill="#C8102E"/>
+<text x="184.2" y="192.4" text-anchor="middle" class="vl r">17.8</text>
+<circle cx="269.8" cy="196.7" r="4.5" fill="#C8102E"/>
+<text x="269.8" y="187.7" text-anchor="middle" class="vl r">18.8</text>
+<circle cx="355.2" cy="196.7" r="4.5" fill="#C8102E"/>
+<text x="355.2" y="187.7" text-anchor="middle" class="vl r">18.8</text>
+<circle cx="440.8" cy="182.7" r="4.5" fill="#C8102E"/>
+<text x="440.8" y="173.7" text-anchor="middle" class="vl r">21.8</text>
+<circle cx="526.2" cy="108.3" r="4.5" fill="#C8102E"/>
+<text x="526.2" y="99.3" text-anchor="middle" class="vl r">37.8</text>
+<circle cx="611.8" cy="90.1" r="4.5" fill="#C8102E"/>
+<text x="611.8" y="81.1" text-anchor="middle" class="vl r">41.7</text>
+<circle cx="697.2" cy="46.2" r="4.5" fill="#C8102E"/>
+<text x="697.2" y="37.2" text-anchor="middle" class="vl r">51.1</text>
+</svg>
+      <div class="legend"><span><i style="background:#94A3B8"></i>Entrada de sinistros</span><span><i style="background:#059669"></i>Descontado em folha</span><span><i style="background:#C8102E"></i>Saldo a recuperar</span></div>
+    </div>
+    <div>
+      <strong>O QUE OS DADOS MOSTRAM</strong>
+      <ul class="plain">
+        <li>Até Out/2026 R$ 243 mil foram destinados a reparo das frotas próprias sinistradas, representando 62% do custo total com sinistros.</li>
+        <li>Até Out/2026 houve R$ 59 mil a descontar de colaboradores responsabilizados (15% do total), dos quais R$ 3 mil foram perdidos em rescisão de colaboraddores desligados.</li>
+        <li>De acordo com a Política de Gestão de Sinistros (COR-MAN-FRO-02-ANE-04), o teto de desconto ao colaborador é de 20% de seu salário líquido, sendo o mesmo aplicado após todos os descontos anteriores.</li>
+        <li>Do valor restante, R$ 51 mil não podem ser descontados em folha de pagamento por ausência de margem elegível.</li>
+        <li>Não houve descontos nos meses de Abril a Junho, gerando um crescimento de 245% no saldo a descontar.</li>
+        <li>Os 10 maiores sinistros somam R$ 191 mil, 49% do custo total, e todos superam o teto de desconto da categoria.</li>
+        </ul>
+    </div>
+  </div>
+</div>
+
+<h2>2. Diagrama de Ishikawa (6M)</h2>
+<div class="fishwrap"><svg class="fish" viewBox="0 95 1600 790" role="img" aria-label="Diagrama de Ishikawa 6M: baixa recuperação dos descontos de sinistros">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B1F3A"/></marker></defs>
+<line x1="42.0" y1="491.99999999999994" x2="1318.0" y2="491.99999999999994" stroke="#0B1F3A" stroke-width="5" marker-end="url(#arr)"/>
+<rect x="1320.0" y="384.0" width="258.0" height="216.0" rx="10" fill="#C8102E"/>
+<foreignObject x="1328.0" y="390.0" width="242.0" height="204.0"><div xmlns="http://www.w3.org/1999/xhtml" class="head"><b>EFEITO</b><span>R$ 51 mil dos R$ 56 mil devidos por colaboradores culpados não foram descontados até Out/2026.</span></div></foreignObject>
+<line x1="300.0" y1="148.8" x2="426.0" y2="492.0" stroke="#1F6FEB" stroke-width="4"/>
+<rect x="198.0" y="110.4" width="204.0" height="38.4" rx="6" fill="#1F6FEB"/>
+<text x="300.0" y="135.6" text-anchor="middle" class="catlabel">MÉTODO</text>
+<line x1="308.1" y1="210.0" x2="322.5" y2="210.0" stroke="#1F6FEB" stroke-width="2.5"/>
+<foreignObject x="10.1" y="177.6" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause prio" style="--c:#1F6FEB" title="M2 | impacto Alto | Evidenciada. O Comitê não se reúne no período definido. Os prazos relatados (7 dias para chegar ao Comitê e 60 dias de andamento) e o quórum de 5 pessoas não constam na Política (podem estar no Regimento ANE-02, que não foi analisado). Sem decisão de culpa não há Carta de Notificação nem desconto."><span><i class="pill">P1</i>Comitê não tem fluxo de tempo (SLA) definido, apenas deadline (60 dias)</span></div></foreignObject>
+<line x1="336.3" y1="286.8" x2="350.7" y2="286.8" stroke="#1F6FEB" stroke-width="2.5"/>
+<foreignObject x="38.3" y="254.4" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause prio" style="--c:#1F6FEB" title="M1 | impacto Alto | Evidenciada. O caminho da Carta de Notificação passa por Frotas, Líder, Frotas, Edivander, lançamento no SAP, Durval e LG, sem prazo por etapa e sem um responsável pelo ciclo completo. Difere do desenho da Política (Liderança, Torre de Segurança Viária e ADP)."><span><i class="pill">P2</i>Carta de assinatura passa por 5 etapas sem prazo e dono do ciclo definidos.</span></div></foreignObject>
+<line x1="364.5" y1="363.6" x2="378.9" y2="363.6" stroke="#1F6FEB" stroke-width="2.5"/>
+<foreignObject x="66.5" y="331.2" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause prio" style="--c:#1F6FEB" title="M3 | impacto Alto | Evidenciada. O desconto mensal não passa de 20% do salário líquido e o total tem teto por categoria (Bitrem R$ 9.500, Carro R$ 5.500, Moto R$ 3.000). Na simulação da Política, R$ 9.500 levam 13 meses para serem quitados. Os 10 maiores sinistros (R$ 11,2 mil a R$ 33,8 mil) superam o teto da própria categoria e a diferença fica com a empresa."><span><i class="pill">P7</i>Os limites de desconto e parcelamento definidos na política tornam a execução dos descontos lenta.</span></div></foreignObject>
+<line x1="392.7" y1="440.4" x2="407.1" y2="440.4" stroke="#1F6FEB" stroke-width="2.5"/>
+<foreignObject x="94.7" y="408.0" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause" style="--c:#1F6FEB" title="M4 | impacto Médio | Evidenciada em parte. A norma COR-MAN-JUR-04 (Emitir Penalidades), citada na Política para reincidência, negligência e descumprimento, não é utilizada. Sem esse rito, recusas e reincidências podem ficar sem desfecho definido (efeito a validar)."><span>Norma de penalidades (COR-MAN-JUR-04) não é usada; deixando recusa de desconto e reincidência de colaboradores sem tratativa.</span></div></foreignObject>
+<line x1="702.0" y1="148.8" x2="828.0" y2="492.0" stroke="#7C3AED" stroke-width="4"/>
+<rect x="600.0" y="110.4" width="204.0" height="38.4" rx="6" fill="#7C3AED"/>
+<text x="702.0" y="135.6" text-anchor="middle" class="catlabel">MÁQUINA</text>
+<line x1="710.1" y1="210.0" x2="724.5" y2="210.0" stroke="#7C3AED" stroke-width="2.5"/>
+<foreignObject x="412.1" y="177.6" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause prio" style="--c:#7C3AED" title="Q2 | impacto Alto | Evidenciada em parte. Os parâmetros do desconto de sinistro (20% do líquido somado aos demais descontos, teto por categoria e parcelas) ainda precisam ser definidos na Folha de Pagamento. O lançamento no LG é automático apenas &#x27;sempre que possível&#x27;; o restante é manual."><span><i class="pill">P5</i>Desconto em folha parametrizado sem piso automático, incidindo apenas quando possível.</span></div></foreignObject>
+<line x1="738.3" y1="286.8" x2="752.7" y2="286.8" stroke="#7C3AED" stroke-width="2.5"/>
+<foreignObject x="440.3" y="254.4" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause" style="--c:#7C3AED" title="Q1 | impacto Médio | Evidenciada em parte. O caso é encaminhado por e-mail (comite.gsm e telemetria), controlado em planilhas e com documentos em pastas da rede sem permissão. Só os sinistros com veículo de terceiros usam o Ibati."><span>Sem caminho de fluxo único, sendo e-mail, planilhas e arquivos soltos na rede.</span></div></foreignObject>
+<line x1="766.5" y1="363.6" x2="780.9" y2="363.6" stroke="#7C3AED" stroke-width="2.5"/>
+<foreignObject x="468.5" y="331.2" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause" style="--c:#7C3AED" title="Q3 | impacto Médio | Hipótese a validar. O saldo a recuperar cresceu em 7 das 8 competências (R$ 14.818 em fevereiro e R$ 51.083 em setembro) e abril, maio e junho tiveram zero desconto. Não há evidência de alerta ou gatilho que acione o responsável."><span>Não existe alerta de saldo em aberto (R$ 14,8 mil em fev, R$ 51,1 mil em set), dificultando a tratativa.</span></div></foreignObject>
+<line x1="794.7" y1="440.4" x2="809.1" y2="440.4" stroke="#7C3AED" stroke-width="2.5"/>
+<foreignObject x="496.7" y="408.0" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause" style="--c:#7C3AED" title="Q4 | impacto Médio | Hipótese a validar. A Política prevê tacógrafo, telemetria e câmeras apenas &#x27;se houver&#x27; e envio por e-mail à equipe de telemetria. Provas incompletas enfraquecem a decisão de culpa e a assinatura da Carta."><span>Evidências dos sinistros são coletadas manualmente (telemetria e câmeras); sendo a Plataforma Ibati utilizada só para terceiros</span></div></foreignObject>
+<line x1="1104.0" y1="148.8" x2="1230.0" y2="492.0" stroke="#D97706" stroke-width="4"/>
+<rect x="1002.0" y="110.4" width="204.0" height="38.4" rx="6" fill="#D97706"/>
+<text x="1104.0" y="135.6" text-anchor="middle" class="catlabel">MATERIAL</text>
+<line x1="1112.1" y1="210.0" x2="1126.5" y2="210.0" stroke="#D97706" stroke-width="2.5"/>
+<foreignObject x="814.1" y="177.6" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause" style="--c:#D97706" title="T1 | impacto Alto | Evidenciada. A análise da área de Frotas aponta documentos salvos na rede &#x27;sem permissão&#x27;, enviados pelo antigo Analista de Processos. A classificação de complexidade (alta, média, baixa) é validada em planilha na rede que não faz parte da documentação homologada."><span>Utilização de documentos fora da versão homologada e controles paralelos dificultam a rastreabilidade do processo.</span></div></foreignObject>
+<line x1="1140.3" y1="286.8" x2="1154.7" y2="286.8" stroke="#D97706" stroke-width="2.5"/>
+<foreignObject x="842.3" y="254.4" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause" style="--c:#D97706" title="T2 | impacto Médio | Hipótese a validar. O desconto depende da Carta de Notificação e da Ficha de Lançamento assinadas, ou da recusa registrada com duas testemunhas. A Política (9.1) permite descontar com culpa comprovada mesmo com recusa. Não há evidência de quantas cartas aguardam assinatura."><span>Realização ou recusa da assinatura da carta exige 2 testemunhas, o que pode atrasar o lançamento</span></div></foreignObject>
+<line x1="1168.5" y1="363.6" x2="1182.9" y2="363.6" stroke="#D97706" stroke-width="2.5"/>
+<foreignObject x="870.5" y="331.2" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause" style="--c:#D97706" title="T3 | impacto Médio | Hipótese a validar. A decisão do Comitê usa BO, fotos, vídeos e orçamentos de reparo. A apresentação mostra 35 sinistros pendentes (R$ 33.391), sem apontar o motivo."><span>Provas e orçamentos incompletos atrasam o Comitê (35 pendentes).</span></div></foreignObject>
+<line x1="1196.7" y1="440.4" x2="1211.1" y2="440.4" stroke="#D97706" stroke-width="2.5"/>
+<foreignObject x="898.7" y="408.0" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause" style="--c:#D97706" title="T4 | impacto Médio | Evidenciada. As simulações 3 (carro) e 4 (bitrem) citam &#x27;empilhadeira&#x27; e o item 8.3 fala em &#x27;Termo de Reconhecimento de Folha&#x27;. A média de R$ 8.700 para pesados difere do custo médio de 2026 (caminhão R$ 2.016, carreta R$ 4.012). Os gaps de 28/10 pedem revisão."><span>Política necessita de revisão sobre premissas de desconto (simulações 3 e 4).</span></div></foreignObject>
+<line x1="300.0" y1="835.2" x2="426.0" y2="492.0" stroke="#059669" stroke-width="4"/>
+<rect x="198.0" y="835.2" width="204.0" height="38.4" rx="6" fill="#059669"/>
+<text x="300.0" y="860.4" text-anchor="middle" class="catlabel">MÃO DE OBRA</text>
+<line x1="308.1" y1="774.0" x2="322.5" y2="774.0" stroke="#059669" stroke-width="2.5"/>
+<foreignObject x="10.1" y="741.6" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause prio" style="--c:#059669" title="H1 | impacto Alto | Evidenciada. Nenhum colaborador do TH participa do Comitê. A apresentação enviada por Frotas ao TH em setembro, para a integração de novos colaboradores, não foi aceita (o TH entende que o tema entra no TLT)."><span><i class="pill">P3</i>Ausência de pessoas chave nas reuniões do Comitê de Sinistro.</span></div></foreignObject>
+<line x1="336.3" y1="697.2" x2="350.7" y2="697.2" stroke="#059669" stroke-width="2.5"/>
+<foreignObject x="38.3" y="664.8" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause" style="--c:#059669" title="H2 | impacto Médio | Evidenciada. Os papéis de gestão, controle e operação não estão claros. A Política atribui o ciclo à Liderança, à Torre de Segurança Viária e à ADP; na prática ele passa por Frotas e por analistas específicos (Edivander e Durval), que enviam a planilha mensal ao José Rodolfo."><span>Papéis de gestão, controle e operação mal executados, havendo dependência de pessoas chave no Comitê de Sinistros.</span></div></foreignObject>
+<line x1="364.5" y1="620.4" x2="378.9" y2="620.4" stroke="#059669" stroke-width="2.5"/>
+<foreignObject x="66.5" y="588.0" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause" style="--c:#059669" title="H3 | impacto Médio | Hipótese a validar. A Política exige que o líder colha a assinatura da Carta e da Ficha de Lançamento, com duas testemunhas em caso de recusa, e explique valores e parcelas. Não há evidência de capacitação das lideranças para esse papel."><span>Possibilidade de isenção da culpa do colaborador pela liderança.</span></div></foreignObject>
+<line x1="392.7" y1="543.6" x2="407.1" y2="543.6" stroke="#059669" stroke-width="2.5"/>
+<foreignObject x="94.7" y="511.2" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause" style="--c:#059669" title="H4 | impacto Médio | Evidenciada em parte. Os documentos da rede foram enviados pelo antigo Analista de Processos. A rotatividade após a homologação (21/01/2026) ainda será verificada; em julho, uma rescisão deixou R$ 3.000 de sinistro sem recuperação."><span>Possível perda de conhecimento gerada pela saída de colaboradores presentes no inicio da criação da Política.</span></div></foreignObject>
+<line x1="702.0" y1="835.2" x2="828.0" y2="492.0" stroke="#DB2777" stroke-width="4"/>
+<rect x="600.0" y="835.2" width="204.0" height="38.4" rx="6" fill="#DB2777"/>
+<text x="702.0" y="860.4" text-anchor="middle" class="catlabel">MEDIÇÃO</text>
+<line x1="710.1" y1="774.0" x2="724.5" y2="774.0" stroke="#DB2777" stroke-width="2.5"/>
+<foreignObject x="412.1" y="741.6" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause prio" style="--c:#DB2777" title="D1 | impacto Alto | Evidenciada. Não há indicador oficial de valor devido x descontado. O registro da reunião de 17/11 traz &#x27;R$ 380 para R$ 56 mil&#x27;, com valor divergente, e os gaps de 28/10 pedem checar os dados reportados ao TH (descontos que ocorrem ou não). O valor de R$ 56 mil é uma estimativa a reconciliar."><span><i class="pill">P6</i>Não há indicador oficial de recuperação de valor a descontar, e a base de valores é inconsistente</span></div></foreignObject>
+<line x1="738.3" y1="697.2" x2="752.7" y2="697.2" stroke="#DB2777" stroke-width="2.5"/>
+<foreignObject x="440.3" y="664.8" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause" style="--c:#DB2777" title="D2 | impacto Médio | Evidenciada em parte. O único controle do que foi cobrado ou não é a planilha mensal enviada ao José Rodolfo. Não há conciliação com as decisões do Comitê nem com a Folha."><span>Controle em planilha mensal (de Durval para José Rodolfo), sem conciliação com Comitê e Folha</span></div></foreignObject>
+<line x1="766.5" y1="620.4" x2="780.9" y2="620.4" stroke="#DB2777" stroke-width="2.5"/>
+<foreignObject x="468.5" y="588.0" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause" style="--c:#DB2777" title="D3 | impacto Médio | Evidenciada. A apresentação define incidente como evento sem danos ou lesões, mas os 96 incidentes somam R$ 96.929 (25% do custo). Frotas relata que incidente com bem material não atribui responsabilidade, o que pode tirar do desconto casos com custo."><span>Medição de incidentes indica inconsistência na classificação (não gera danos NEM DESCONTOS, porém representa 25% do custo total).</span></div></foreignObject>
+<line x1="794.7" y1="543.6" x2="809.1" y2="543.6" stroke="#DB2777" stroke-width="2.5"/>
+<foreignObject x="496.7" y="511.2" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause" style="--c:#DB2777" title="D4 | impacto Médio | Hipótese a validar. A Política cita índice de risco e reciclagem para reincidentes, e o ciclo prevê 7 e 60 dias. Não há evidência de acompanhamento desses números nem da rotatividade desde 21/01/2026."><span>Não há monitoramento dos riscos, reincidências e rotatividade conforme exigido pela Política.</span></div></foreignObject>
+<line x1="1104.0" y1="835.2" x2="1230.0" y2="492.0" stroke="#0891B2" stroke-width="4"/>
+<rect x="1002.0" y="835.2" width="204.0" height="38.4" rx="6" fill="#0891B2"/>
+<text x="1104.0" y="860.4" text-anchor="middle" class="catlabel">AMBIENTE</text>
+<line x1="1112.1" y1="774.0" x2="1126.5" y2="774.0" stroke="#0891B2" stroke-width="2.5"/>
+<foreignObject x="814.1" y="741.6" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause prio" style="--c:#0891B2" title="E1 | impacto Alto | Evidenciada em parte. A CLT (art. 462, §1º) só admite desconto por dano se acordado ou com dolo, e o TRT-MG exige prova de culpa ou dolo. Os gaps de 28/10 citam &#x27;brechas&#x27; e a dúvida se o tema está no book ou contrato. A presunção de culpa após 24h (8.4) precisa de aval do Jurídico."><span><i class="pill">P4</i>Insegurança jurídica: CLT art. 462 §1º só admite desconto por dano com acordo ou dolo (Inconsistência com recusa de assinatura).</span></div></foreignObject>
+<line x1="1140.3" y1="697.2" x2="1154.7" y2="697.2" stroke="#0891B2" stroke-width="2.5"/>
+<foreignObject x="842.3" y="664.8" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause" style="--c:#0891B2" title="E2 | impacto Médio | Evidenciada. Quando o colaborador é isento de culpa, quem arca é o centro de custo da frota, que não tem orçamento para isso. Acima do teto, a diferença também fica com a empresa. O custo não recuperado não tem dono orçamentário."><span>Custo isentado ou acima do teto cai no centro de custo da frota, sem FUNDO DE RESERVA prévio.</span></div></foreignObject>
+<line x1="1168.5" y1="620.4" x2="1182.9" y2="620.4" stroke="#0891B2" stroke-width="2.5"/>
+<foreignObject x="870.5" y="588.0" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause" style="--c:#0891B2" title="E3 | impacto Médio | Evidenciada em parte. As ocorrências se espalham por várias unidades (DTB e TRF Uberlândia, Uberaba, Araxá, Patos de Minas e outras): 192 em 10 meses, com pico de 27 em outubro. Todas dependem do mesmo fluxo manual."><span>Operação dispersa e volume alto (192 ocorrências no YTD) sob fluxo manual</span></div></foreignObject>
+<line x1="1196.7" y1="543.6" x2="1211.1" y2="543.6" stroke="#0891B2" stroke-width="2.5"/>
+<foreignObject x="898.7" y="511.2" width="294.0" height="64.8"><div xmlns="http://www.w3.org/1999/xhtml" class="cause" style="--c:#0891B2" title="E4 | impacto Médio | Evidenciada em parte. A Política foi homologada em 21/01/2026 e está em fase de adoção. Uma rescisão em julho deixou R$ 3.000 sem recuperação; a Política só trata o desligamento no acerto rescisório (item 9), limitado ao que a lei permite."><span>Política recente (21/01/2026) em adoção; rescisão deixou R$ 3 mil sem recuperação</span></div></foreignObject>
+</svg></div>
+<p class="note"><span class="pill">P1</span> a <span class="pill">P7</span> marcam as causas priorizadas para os 5 Porquês. Passe o mouse sobre uma causa para ver o detalhe, o impacto e o tipo de evidência.</p>
+
+<h2>3. Causas mais prováveis por categoria</h2>
+<div class="legend" style="margin:0 0 10px">
+  <span><span class="tag ev">Evidenciada</span> consta nos documentos</span>
+  <span><span class="tag evp">Evidenciada em parte</span> o fato consta; o efeito precisa ser confirmado</span>
+  <span><span class="tag hip">Hipótese a validar</span> inferência da análise</span>
+</div>
+<div class="cats"><section class="cat" style="--c:#1F6FEB"><h3>Método</h3><ul><li><div class="ch"><span class="cid" style="background:#1F6FEB">M2</span><i class="pill">P1</i><strong>Comitê não tem fluxo de tempo (SLA) definido, apenas deadline (60 dias)</strong></div><p>O Comitê não se reúne no período definido. Os prazos relatados (7 dias para chegar ao Comitê e 60 dias de andamento) e o quórum de 5 pessoas não constam na Política (podem estar no Regimento ANE-02, que não foi analisado). Sem decisão de culpa não há Carta de Notificação nem desconto.</p><div class="meta"><span class="tag alto">Impacto Alto</span><span class="tag ev">Evidenciada</span><span class="src">Fonte: Report: gaps de 28/10 e reunião com Frotas de 17/11; Política 6.1 e 6.3.4</span></div></li><li><div class="ch"><span class="cid" style="background:#1F6FEB">M1</span><i class="pill">P2</i><strong>Carta de assinatura passa por 5 etapas sem prazo e dono do ciclo definido</strong></div><p>O caminho da Carta de Notificação passa por Frotas, Líder, Frotas, Edivander, lançamento no SAP, Durval e LG, sem prazo por etapa e sem um responsável pelo ciclo completo. Difere do desenho da Política (Liderança, Torre de Segurança Viária e ADP).</p><div class="meta"><span class="tag alto">Impacto Alto</span><span class="tag ev">Evidenciada</span><span class="src">Fonte: Report: reunião com Frotas de 17/11; Política 6.3.4, 6.4 e 6.5</span></div></li><li><div class="ch"><span class="cid" style="background:#1F6FEB">M3</span><i class="pill">P7</i><strong>Os limites de desconto e parcelamento definidos na política tornam a execução dos descontos lenta.</strong></div><p>O desconto mensal não passa de 20% do salário líquido e o total tem teto por categoria (Bitrem R$ 9.500, Carro R$ 5.500, Moto R$ 3.000). Na simulação da Política, R$ 9.500 levam 13 meses para serem quitados. Os 10 maiores sinistros (R$ 11,2 mil a R$ 33,8 mil) superam o teto da própria categoria e a diferença fica com a empresa.</p><div class="meta"><span class="tag alto">Impacto Alto</span><span class="tag ev">Evidenciada</span><span class="src">Fonte: Política 8.5, 9.2 e 9.3; Apresentação, slide 9</span></div></li><li><div class="ch"><span class="cid" style="background:#1F6FEB">M4</span><strong>Norma de penalidades (COR-MAN-JUR-04) não é usada; deixando recusa de desconto e reincidência de colaboradores sem tratativa</strong></div><p>A norma COR-MAN-JUR-04 (Emitir Penalidades), citada na Política para reincidência, negligência e descumprimento, não é utilizada. Sem esse rito, recusas e reincidências podem ficar sem desfecho definido (efeito a validar).</p><div class="meta"><span class="tag medio">Impacto Médio</span><span class="tag evp">Evidenciada em parte</span><span class="src">Fonte: Report: reunião com Frotas de 17/11; Política 8.2, 8.3 e 10</span></div></li></ul></section>
+<section class="cat" style="--c:#7C3AED"><h3>Máquina</h3><ul><li><div class="ch"><span class="cid" style="background:#7C3AED">Q2</span><i class="pill">P5</i><strong>Desconto em folha parametrizado sem piso automático, incidindo apenas quando possível.</strong></div><p>Os parâmetros do desconto de sinistro (20% do líquido somado aos demais descontos, teto por categoria e parcelas) ainda precisam ser definidos na Folha de Pagamento. O lançamento no LG é automático apenas &#x27;sempre que possível&#x27;; o restante é manual.</p><div class="meta"><span class="tag alto">Impacto Alto</span><span class="tag evp">Evidenciada em parte</span><span class="src">Fonte: Report: gaps de 28/10 e reunião com Frotas de 17/11; Política 8.5</span></div></li><li><div class="ch"><span class="cid" style="background:#7C3AED">Q1</span><strong>Sem caminho de fluxo único, sendo e-mail, planilhas e arquivos soltos na rede</strong></div><p>O caso é encaminhado por e-mail (comite.gsm e telemetria), controlado em planilhas e com documentos em pastas da rede sem permissão. Só os sinistros com veículo de terceiros usam o Ibati.</p><div class="meta"><span class="tag medio">Impacto Médio</span><span class="tag evp">Evidenciada em parte</span><span class="src">Fonte: Política 6.3.1 e 6.3.2; Report: reunião com Frotas de 17/11</span></div></li><li><div class="ch"><span class="cid" style="background:#7C3AED">Q3</span><strong>Não existe alerta de saldo em aberto (R$ 14,8 mil em fev, R$ 51,1 mil em set), dificultando a tratativa</strong></div><p>O saldo a recuperar cresceu em 7 das 8 competências (R$ 14.818 em fevereiro e R$ 51.083 em setembro) e abril, maio e junho tiveram zero desconto. Não há evidência de alerta ou gatilho que acione o responsável.</p><div class="meta"><span class="tag medio">Impacto Médio</span><span class="tag hip">Hipótese a validar</span><span class="src">Fonte: Report: reunião com ADP de 05/11</span></div></li><li><div class="ch"><span class="cid" style="background:#7C3AED">Q4</span><strong>Evidências dos sinistros são coletadas manualmente (telemetria e câmeras); sendo a Plataforma Ibati utilizada só para terceiros</strong></div><p>A Política prevê tacógrafo, telemetria e câmeras apenas &#x27;se houver&#x27; e envio por e-mail à equipe de telemetria. Provas incompletas enfraquecem a decisão de culpa e a assinatura da Carta.</p><div class="meta"><span class="tag medio">Impacto Médio</span><span class="tag hip">Hipótese a validar</span><span class="src">Fonte: Política 6.3.2, 6.3.3 e 7.1</span></div></li></ul></section>
+<section class="cat" style="--c:#D97706"><h3>Material</h3><ul><li><div class="ch"><span class="cid" style="background:#D97706">T1</span><strong>Utilização de documentos fora da versão homologada e controles paralelos dificultam a rastreabilidade do processo</strong></div><p>A análise da área de Frotas aponta documentos salvos na rede &#x27;sem permissão&#x27;, enviados pelo antigo Analista de Processos. A classificação de complexidade (alta, média, baixa) é validada em planilha na rede que não faz parte da documentação homologada.</p><div class="meta"><span class="tag medio">Impacto Médio</span><span class="tag ev">Evidenciada</span><span class="src">Fonte: Report: reunião com Frotas de 17/11</span></div></li><li><div class="ch"><span class="cid" style="background:#D97706">T2</span><strong>Realização ou recusa da assinatura da carta exige 2 testemunhas, o que pode atrasar o lançamento</strong></div><p>O desconto depende da Carta de Notificação e da Ficha de Lançamento assinadas, ou da recusa registrada com duas testemunhas. A Política (9.1) permite descontar com culpa comprovada mesmo com recusa. Não há evidência de quantas cartas aguardam assinatura.</p><div class="meta"><span class="tag medio">Impacto Médio</span><span class="tag hip">Hipótese a validar</span><span class="src">Fonte: Report: reunião com Frotas de 17/11; Política 6.3.4, 8.3 e 9.1</span></div></li><li><div class="ch"><span class="cid" style="background:#D97706">T3</span><strong>Provas e orçamentos incompletos atrasam o Comitê (35 pendentes)</strong></div><p>A decisão do Comitê usa BO, fotos, vídeos e orçamentos de reparo. A apresentação mostra 35 sinistros pendentes (R$ 33.391), sem apontar o motivo.</p><div class="meta"><span class="tag medio">Impacto Médio</span><span class="tag hip">Hipótese a validar</span><span class="src">Fonte: Apresentação, slide 5; Report: reunião com Frotas de 17/11</span></div></li><li><div class="ch"><span class="cid" style="background:#D97706">T4</span><strong>Política necessita de revisão sobre premissas de desconto (simulações 3 e 4)</strong></div><p>As simulações 3 (carro) e 4 (bitrem) citam &#x27;empilhadeira&#x27; e o item 8.3 fala em &#x27;Termo de Reconhecimento de Folha&#x27;. A média de R$ 8.700 para pesados difere do custo médio de 2026 (caminhão R$ 2.016, carreta R$ 4.012). Os gaps de 28/10 pedem revisão.</p><div class="meta"><span class="tag medio">Impacto Médio</span><span class="tag ev">Evidenciada</span><span class="src">Fonte: Política 8.3, 8.5 e 9.2; Apresentação, slide 10; Report: gaps de 28/10</span></div></li></ul></section>
+<section class="cat" style="--c:#059669"><h3>Mão de obra</h3><ul><li><div class="ch"><span class="cid" style="background:#059669">H1</span><i class="pill">P3</i><strong>Ausência de pessoas chave nas reuniões do Comitê de Sinistro</strong></div><p>Nenhum colaborador do TH participa do Comitê. A apresentação enviada por Frotas ao TH em setembro, para a integração de novos colaboradores, não foi aceita (o TH entende que o tema entra no TLT).</p><div class="meta"><span class="tag alto">Impacto Alto</span><span class="tag ev">Evidenciada</span><span class="src">Fonte: Report: Reunião com Frotas de 17/11; Regimento Comitê Sinistro</span></div></li><li><div class="ch"><span class="cid" style="background:#059669">H2</span><strong>Papéis de gestão, controle e operação mal executados, havendo dependência de pessoas chave no Comitê de Sinistros</strong></div><p>Os papéis de gestão, controle e operação não estão claros. A Política atribui o ciclo à Liderança, à Torre de Segurança Viária e à ADP; na prática ele passa por Frotas e por analistas específicos (Edivander e Durval), que enviam a planilha mensal ao José Rodolfo.</p><div class="meta"><span class="tag medio">Impacto Médio</span><span class="tag ev">Evidenciada</span><span class="src">Fonte: Report: reunião com Frotas de 17/11</span></div></li><li><div class="ch"><span class="cid" style="background:#059669">H3</span><strong>Possibilidade de isenção da culpa do colaborador pela liderança</strong></div><p>A Política exige que o líder colha a assinatura da Carta e da Ficha de Lançamento, com duas testemunhas em caso de recusa, e explique valores e parcelas. Não há evidência de capacitação das lideranças para esse papel.</p><div class="meta"><span class="tag medio">Impacto Médio</span><span class="tag hip">Hipótese a validar</span><span class="src">Fonte: Política 6.3.4; Report: reunião com Frotas de 17/11</span></div></li><li><div class="ch"><span class="cid" style="background:#059669">H4</span><strong>Possível perda de conhecimento gerada pela saída de colaboradores presentes no inicio da criação da Política</strong></div><p>Os documentos da rede foram enviados pelo antigo Analista de Processos. A rotatividade após a homologação (21/01/2026) ainda será verificada; em julho, uma rescisão deixou R$ 3.000 de sinistro sem recuperação.</p><div class="meta"><span class="tag medio">Impacto Médio</span><span class="tag evp">Evidenciada em parte</span><span class="src">Fonte: Report: gaps de 28/10, ADP de 05/11 e Frotas de 17/11</span></div></li></ul></section>
+<section class="cat" style="--c:#DB2777"><h3>Medição</h3><ul><li><div class="ch"><span class="cid" style="background:#DB2777">D1</span><i class="pill">P6</i><strong>Não há indicador oficial de recuperação de valor a descontar, e a base de valores é inconsistente</strong></div><p>Não há indicador oficial de valor devido x descontado. O registro da reunião de 17/11 traz &#x27;R$ 380 para R$ 56 mil&#x27;, com valor divergente, e os gaps de 28/10 pedem checar os dados reportados ao TH (descontos que ocorrem ou não). O valor de R$ 56 mil é uma estimativa a reconciliar.</p><div class="meta"><span class="tag alto">Impacto Alto</span><span class="tag ev">Evidenciada</span><span class="src">Fonte: Report: gaps de 28/10 e reunião com Frotas de 17/11</span></div></li><li><div class="ch"><span class="cid" style="background:#DB2777">D2</span><strong>Controle em planilha mensal (de Durval para José Rodolfo), sem conciliação com Comitê e Folha</strong></div><p>O único controle do que foi cobrado ou não é a planilha mensal enviada ao José Rodolfo. Não há conciliação com as decisões do Comitê nem com a Folha.</p><div class="meta"><span class="tag medio">Impacto Médio</span><span class="tag evp">Evidenciada em parte</span><span class="src">Fonte: Report: reuniões com Frotas de 17/11 e ADP de 05/11</span></div></li><li><div class="ch"><span class="cid" style="background:#DB2777">D3</span><strong>Medição de incidentes indica inconsistência na classificação (não gera danos NEM DESCONTOS, porém representa 25% do custo total).</strong></div><p>A apresentação define incidente como evento sem danos ou lesões, mas os 96 incidentes somam R$ 96.929 (25% do custo). Frotas relata que incidente com bem material não atribui responsabilidade, o que pode tirar do desconto casos com custo.</p><div class="meta"><span class="tag medio">Impacto Médio</span><span class="tag ev">Evidenciada</span><span class="src">Fonte: Apresentação, slides 4 e 8; Report: reunião com Frotas de 17/11</span></div></li><li><div class="ch"><span class="cid" style="background:#DB2777">D4</span><strong>Não há monitoramento dos riscos, reincidências e rotatividade conforme exigido pela Política</strong></div><p>A Política cita índice de risco e reciclagem para reincidentes, e o ciclo prevê 7 e 60 dias. Não há evidência de acompanhamento desses números nem da rotatividade desde 21/01/2026.</p><div class="meta"><span class="tag medio">Impacto Médio</span><span class="tag hip">Hipótese a validar</span><span class="src">Fonte: Política 6.3.5 e 8.2; Report: gaps de 28/10</span></div></li></ul></section>
+<section class="cat" style="--c:#0891B2"><h3>Ambiente</h3><ul><li><div class="ch"><span class="cid" style="background:#0891B2">E1</span><i class="pill">P4</i><strong>Insegurança jurídica: CLT art. 462 §1º só admite desconto por dano com acordo ou dolo</strong></div><p>A CLT (art. 462, §1º) só admite desconto por dano se acordado ou com dolo, e o TRT-MG exige prova de culpa ou dolo. Os gaps de 28/10 citam &#x27;brechas&#x27; e a dúvida se o tema está no book ou contrato. A presunção de culpa após 24h (8.4) precisa de aval do Jurídico.</p><div class="meta"><span class="tag alto">Impacto Alto</span><span class="tag evp">Evidenciada em parte</span><span class="src">Fonte: Report: gaps de 28/10; CLT art. 462 §1º; TRT-MG; Política 8.4</span></div></li><li><div class="ch"><span class="cid" style="background:#0891B2">E2</span><strong>Custo isentado ou acima do teto cai no centro de custo da frota, sem FUNDO DE RESERVA prévio</strong></div><p>Quando o colaborador é isento de culpa, quem arca é o centro de custo da frota, que não tem orçamento para isso. Acima do teto, a diferença também fica com a empresa. O custo não recuperado não tem dono orçamentário.</p><div class="meta"><span class="tag medio">Impacto Médio</span><span class="tag ev">Evidenciada</span><span class="src">Fonte: Report: reunião com Frotas de 17/11; Política 8.5</span></div></li><li><div class="ch"><span class="cid" style="background:#0891B2">E3</span><strong>Operação dispersa e volume alto (192 ocorrências no YTD) sob fluxo manual</strong></div><p>As ocorrências se espalham por várias unidades (DTB e TRF Uberlândia, Uberaba, Araxá, Patos de Minas e outras): 192 em 10 meses, com pico de 27 em outubro. Todas dependem do mesmo fluxo manual.</p><div class="meta"><span class="tag medio">Impacto Médio</span><span class="tag evp">Evidenciada em parte</span><span class="src">Fonte: Apresentação, slides 6 e 11</span></div></li><li><div class="ch"><span class="cid" style="background:#0891B2">E4</span><strong>Política recente (21/01/2026) em adoção; rescisão deixou R$ 3 mil sem recuperação</strong></div><p>A Política foi homologada em 21/01/2026 e está em fase de adoção. Uma rescisão em julho deixou R$ 3.000 sem recuperação; a Política só trata o desligamento no acerto rescisório (item 9), limitado ao que a lei permite.</p><div class="meta"><span class="tag medio">Impacto Médio</span><span class="tag evp">Evidenciada em parte</span><span class="src">Fonte: Report: gaps de 28/10 e ADP de 05/11; Política 9</span></div></li></ul></section></div>
+
+<h2>4. Priorização para os 5 Porquês</h2>
+<table>
+  <thead><tr><th style="width:60px">Ordem</th><th style="width:170px">Categoria</th><th>Causa e motivo da prioridade</th><th style="width:34%">Pergunta de partida (1º porquê)</th></tr></thead>
+  <tbody><tr><td><i class="pill">P1</i></td><td><span class="cid" style="background:#1F6FEB">M2</span> Método</td><td><strong>Comitê não tem fluxo de tempo (SLA) definido, apenas deadline (60 dias)</strong><br><span class="why">Sem decisão de culpa não há Carta nem desconto. Abril, maio e junho tiveram zero desconto.</span></td><td class="q">Por que não existe um fluxo de tempo definido para a atuação do Comitê?</td></tr>
+<tr><td><i class="pill">P2</i></td><td><span class="cid" style="background:#1F6FEB">M1</span> Método</td><td><strong>Carta de assinatura passa por 5 etapas sem prazo e dono do ciclo definido</strong><br><span class="why">Cada repasse é ponto de espera. Só 9,8% do valor lançado foi descontado (fev–set).</span></td><td class="q">Por que a carta de assinatura passa por 5 etapas sem prazo e dono definidos?</td></tr>
+<tr><td><i class="pill">P3</i></td><td><span class="cid" style="background:#059669">H1</span> Mão de obra</td><td><strong>Ausência de pessoas chave nas reuniões do Comitê de Sinistro</strong><br><span class="why">Explica porque TH, Segurança do Trabalho e demais pessoas chave não estão participando das reuniões.</span></td><td class="q">Por que as pessoas chave não estão participando das reuniões do Comitê?</td></tr>
+<tr><td><i class="pill">P4</i></td><td><span class="cid" style="background:#0891B2">E1</span> Ambiente</td><td><strong>Insegurança jurídica: CLT art. 462 §1º só admite desconto por dano com acordo ou dolo</strong><br><span class="why">Se a base é frágil, as áreas evitam descontar e a empresa assume risco trabalhista.</span></td><td class="q">Por que ainda há dúvida sobre a base legal e o acordo com o colaborador?</td></tr>
+<tr><td><i class="pill">P5</i></td><td><span class="cid" style="background:#7C3AED">Q2</span> Máquina</td><td><strong>Desconto em folha parametrizado sem piso automático, incidindo apenas quando possível</strong><br><span class="why">Não existe um piso mínimo de desconto que possa limitar os demais.</span></td><td class="q">Por que a Folha não tem piso automático de desconto?</td></tr>
+<tr><td><i class="pill">P6</i></td><td><span class="cid" style="background:#DB2777">D1</span> Medição</td><td><strong>Não há indicador oficial de recuperação de valor a descontar, e a base de valores é inconsistente</strong><br><span class="why">Sem número único a gestão não vê o saldo crescer nem cobra quem executa.</span></td><td class="q">Por que não existe um indicador único, com dono, do valor devido x descontado?</td></tr>
+<tr><td><i class="pill">P7</i></td><td><span class="cid" style="background:#1F6FEB">M3</span> Método</td><td><strong>Os limites de desconto e parcelamento definidos na política tornam a execução dos descontos lenta  </strong><br><span class="why">Os 10 maiores sinistros (49% do custo) superam o teto. O saldo se arrasta mesmo quando o desconto começa.</span></td><td class="q">Por que o modelo de custeio recupera pouco dos sinistros de maior valor?</td></tr></tbody>
+</table>
+<p class="note">Critério: efeito provável sobre o valor não descontado (R$ 51 mil) e força da evidência nos documentos. A ordem é uma proposta; ajuste com o time antes de iniciar os 5 Porquês.</p>
+
+<h2>5. Pontos a validar e fontes</h2>
+<div class="two">
+  <div class="card"><strong>Pontos a validar</strong><ul class="plain"><li>Atualizar o valor a descontar: o registro de 17/11 traz o valor de R$ 56 mil. Validar número atual com o time de Adm. de pessoal e/ou SAP FBL3N.</li><li>Ler o Regimento do Comitê (ANE-02) e a lista de membros (ANE-03) e validar quórum, periodicidade e prazos, que hoje só aparecem nos relatos das reuniões realizadas.</li><li>Obter parecer do Jurídico sobre o art. 462 §1º, a cláusula no contrato ou book, a presunção de culpa (8.4) e o desconto na rescisão.</li><li>Levantar as cartas por situação: assinadas, pendentes e recusadas, e em qual etapa do fluxo cada uma está parada.</li></ul></div>
+  <div class="card"><strong>Fontes</strong><ul class="plain"><li>Report Ações Conexão Estratégica: Política de Gestão de Sinistros (reuniões de 28/10, 05/11 e 17/11/2026)</li><li>Apresentação Gestão Integrada de Sinistros e Multas (jan–out/2026)</li><li>Política de Gestão de Sinistros, COR-MAN-FRO-02-ANE-04, revisão 00</li><li>Ata de Reunião do Comitê de Sinistros realizada em 11/11/2026</li></li><li><a href="https://www.jusbrasil.com.br/topicos/10712448/paragrafo-1-artigo-462-do-decreto-lei-n-5452-de-01-de-maio-de-1943" target="_blank" rel="noopener">CLT, art. 462, §1º (Jusbrasil)</a></li><li><a href="https://portal.trt3.jus.br/internet/conheca-o-trt/comunicacao/noticias-juridicas/importadas-2013-2014/desconto-no-salario-por-danos-causados-so-pode-ser-realizado-com-prova-de-culpa-ou-dolo-do-empregado-29-05-2013-06-01-acs" target="_blank" rel="noopener">TRT-MG: desconto por danos exige prova de culpa ou dolo</a></li></ul></div>
+</div>
+<footer>As causas são as mais prováveis a partir dos documentos recebidos. Nenhuma foi confirmada em campo; os 5 Porquês servem para aprofundar e confirmar cada uma.</footer>
+</main>
+</body>
+</html>
