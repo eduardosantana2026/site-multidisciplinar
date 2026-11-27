@@ -1,29 +1,453 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projeto Multidisciplinar</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 2rem 1rem; line-height: 1.5; color: #222; }
-    a.card { display: block; padding: 1rem 1.25rem; border: 1px solid #ccc; border-radius: 8px; text-decoration: none; color: inherit; }
-    a.card:hover { border-color: #0366d6; background: #f6f8fa; }
-    footer { margin-top: 3rem; font-size: .85rem; color: #666; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conexão Estratégica 10 | Desafio do Projeto Multidisciplinar</title>
+<style>
+  :root{
+    --navy:#062850; --teal:#00A396; --blue:#226FBF; --purple:#7143B5; --orange:#E8861F; --green:#1E9269;
+    --muted:#5B6F86; --red:#C0393B; --card:#F0F6FD;
+    --bg-blue:#E1EEFA; --bg-teal:#DFF5F2; --bg-purple:#F0E9F9; --bg-orange:#FFF1DD;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#2b3442}
+  body{font-family:Aptos,"Segoe UI",Roboto,Arial,sans-serif;color:var(--navy);padding:20px 0}
+  .frame{margin:0 auto 20px;position:relative;overflow:hidden}
+  .slide{position:absolute;left:0;top:0;width:1456px;height:819px;background:#fff;transform-origin:0 0;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+  .slide.dark{background:var(--navy)}
+  .a{position:absolute}
+  .c{text-align:center}
+  .b{font-weight:700}
+  .shadow{box-shadow:0 3px 6px rgba(0,0,0,.28)}
+  .title{left:67px;top:36px;font-size:38px;font-weight:700;line-height:50px;white-space:nowrap}
+  .sub{left:70px;top:96px;font-size:17px;color:var(--muted);white-space:nowrap}
+  .rule{left:63px;top:133px;width:110px;height:6px;background:var(--teal)}
+  .pg{right:70px;top:785px;font-size:12px;color:var(--muted)}
+  .abar{width:10px}
+  /* capa */
+  .kicker{left:94px;top:96px;font-size:15px;font-weight:700;color:#7DDDDA;white-space:nowrap}
+  .cover-title{left:94px;top:188px;font-size:50px;font-weight:700;line-height:70px;color:#fff}
+  .ring{border-radius:50%;border-style:solid;border-width:5px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+  .stats{left:1128px;width:200px;top:627px;text-align:center;font-size:22px;font-weight:700;line-height:35px;color:#fff}
+  /* textos */
+  .t16{font-size:16.5px;line-height:22px}
+  ul.bul{list-style:none}
+  ul.bul li{position:relative;padding-left:20px}
+  ul.bul li::before{content:"•";position:absolute;left:3px}
+  /* chrome */
+  a.lnk{color:inherit;text-decoration:none;cursor:pointer}
+  a.lnk:hover{text-decoration:underline}
+  nav.top{max-width:1456px;margin:0 auto 14px;padding:0 10px;font-size:14px}
+  nav.top a{color:#9ec5f0;text-decoration:none}
+  nav.top a:hover{text-decoration:underline}
+</style>
 </head>
 <body>
-  <header>
-    <h1>Site Multidisciplinar</h1>
-    <p>Trabalhos e análises do projeto.</p>
-  </header>
-  <main>
-    <h2>Conteúdo</h2>
-    <a class="card" href="Ishikawa_6M_Gestao_Sinistros.html">
-      <strong>Gestão de Sinistros: Análise de causa via Diagrama de Ishikawa (6M)</strong>
-    </a>
-  </main>
-  <footer>
-    <p>&copy; 2026 Site Multidisciplinar.</p>
-  </footer>
+
+<nav class="top"><a href="index.html">&larr; Voltar ao início</a></nav>
+
+<!-- 1. CAPA -->
+<div class="frame"><section class="slide dark">
+  <div class="a kicker">DESAFIO DO PROJETO MULTIDISCIPLINAR</div>
+  <div class="a cover-title">CONEXÃO<br>ESTRATÉGICA 10</div>
+  <div class="a" style="left:97px;top:372px;font-size:28px;color:#CFE3F5">Alinhamento • Ação • Escalonamento</div>
+  <div class="a" style="left:97px;top:480px;font-size:25px;line-height:35px;color:#fff;width:760px">Um mecanismo multidisciplinar para transformar temas estratégicos em ações práticas, rápidas e mensuráveis.</div>
+  <div class="a c b shadow" style="left:91px;top:671px;width:458px;height:64px;line-height:64px;background:var(--teal);border-radius:10px;color:#fff;font-size:18px">MONITORAMENTO DE AÇÕES E RESULTADOS</div>
+  <div class="a stats">4 disciplinas<br>10 pessoas<br>1 só time</div>
+  <div class="a ring" style="left:1047px;top:113px;width:266px;height:266px;border-color:#009E94"></div>
+  <div class="a ring" style="left:1118px;top:184px;width:123px;height:123px;border-color:#226FBF"></div>
+  <div class="a ring" style="left:1249px;top:282px;width:90px;height:90px;border-color:#E8861F"></div>
+</section></div>
+
+<!-- 2. PAINEL -->
+<div class="frame"><section class="slide">
+  <div class="a title">O painel do desafio</div>
+  <div class="a sub">Da oportunidade identificada ao valor percebido pelas gerências</div>
+  <div class="a rule"></div>
+
+  <div class="a abar" style="left:65px;top:169px;height:181px;background:var(--blue)"></div>
+  <div class="a shadow" style="left:70px;top:169px;width:323px;height:181px;background:var(--bg-blue);border-radius:38px"></div>
+  <div class="a b" style="left:94px;top:192px;font-size:24px">POR QUÊ?</div>
+  <div class="a t16" style="left:94px;top:236px;width:290px">A pesquisa aponta oportunidades em colaboração, comunicação, atalhos nos processos e autonomia.</div>
+
+  <div class="a abar" style="left:415px;top:169px;height:181px;background:var(--teal)"></div>
+  <div class="a shadow" style="left:420px;top:169px;width:323px;height:181px;background:var(--bg-teal);border-radius:38px"></div>
+  <div class="a b" style="left:443px;top:192px;font-size:24px">O QUÊ?</div>
+  <div class="a t16" style="left:443px;top:236px;width:290px">Um núcleo integrado para captar, priorizar, resolver, escalonar e disseminar desafios.</div>
+
+  <div class="a abar" style="left:765px;top:169px;height:181px;background:var(--purple)"></div>
+  <div class="a shadow" style="left:770px;top:169px;width:323px;height:181px;background:var(--bg-purple);border-radius:38px"></div>
+  <div class="a b" style="left:793px;top:192px;font-size:24px">COMO?</div>
+  <div class="a t16" style="left:793px;top:236px;width:290px">Ritos leves, squads temporários, prazos curtos e alçadas claras.</div>
+
+  <div class="a abar" style="left:1075px;top:169px;height:181px;background:var(--orange)"></div>
+  <div class="a shadow" style="left:1080px;top:169px;width:307px;height:181px;background:var(--bg-orange);border-radius:38px"></div>
+  <div class="a b" style="left:1104px;top:192px;font-size:24px">VALOR</div>
+  <div class="a t16" style="left:1104px;top:236px;width:270px">Mais agilidade, decisões melhores e soluções reaproveitáveis.</div>
+
+  <div class="a c b" style="left:0;width:1462px;top:405px;font-size:20px">AS QUATRO DISCIPLINAS CONECTADAS</div>
+  <div class="a c b shadow" style="left:82px;top:464px;width:311px;height:82px;line-height:82px;background:var(--blue);color:#fff;border-radius:14px;font-size:18px">Planejamento Estratégico</div>
+  <div class="a c b shadow" style="left:426px;top:464px;width:311px;height:82px;line-height:82px;background:var(--green);color:#fff;border-radius:14px;font-size:18px">Gestão por Processos</div>
+  <div class="a c b shadow" style="left:770px;top:464px;width:311px;height:82px;line-height:82px;background:var(--purple);color:#fff;border-radius:14px;font-size:18px">Indicadores &amp; Performance</div>
+  <div class="a c b shadow" style="left:1114px;top:464px;width:311px;height:82px;line-height:82px;background:var(--orange);color:#fff;border-radius:14px;font-size:18px">Gestão de Projetos</div>
+
+  <div class="a c b shadow" style="left:125px;top:606px;width:1202px;height:98px;line-height:98px;background:var(--navy);color:#fff;border-radius:24px;font-size:26px">Foco: resolver poucos desafios de alto valor — sem criar uma nova camada burocrática.</div>
+  <div class="a pg" style="left:1378px;right:auto">2</div>
+</section></div>
+
+<!-- 3. PESQUISA -->
+<div class="frame"><section class="slide">
+  <div class="a title">Ponto de partida: Resultados da pesquisa</div>
+  <div class="a sub">Pesquisa inicial apresentada no material da iniciativa | 10 respondentes</div>
+  <div class="a rule"></div>
+
+  <div class="a shadow" style="left:70px;top:169px;width:329px;height:235px;background:var(--bg-blue);border-radius:44px"></div>
+  <div class="a c b" style="left:70px;width:329px;top:208px;font-size:46px;line-height:60px">74,05%</div>
+  <div class="a c" style="left:70px;width:329px;top:271px;font-size:22px;line-height:35px;color:var(--muted)">Percepção geral<br>da equipe</div>
+
+  <div class="a b" style="left:443px;top:174px;font-size:19px">Visão de Negócio</div>
+  <div class="a" style="left:786px;top:173px;width:427px;height:25px;background:#DCE3EC;border-radius:6px"></div>
+  <div class="a shadow" style="left:786px;top:173px;width:322px;height:25px;background:var(--teal);border-radius:6px"></div>
+  <div class="a b" style="left:1277px;top:175px;font-size:18px;color:var(--teal)">75.5%</div>
+
+  <div class="a b" style="left:443px;top:259px;font-size:19px">Processos e Eficiência</div>
+  <div class="a" style="left:786px;top:258px;width:427px;height:25px;background:#DCE3EC;border-radius:6px"></div>
+  <div class="a shadow" style="left:786px;top:258px;width:318px;height:25px;background:var(--blue);border-radius:6px"></div>
+  <div class="a b" style="left:1277px;top:260px;font-size:18px;color:var(--blue)">74.5%</div>
+
+  <div class="a b" style="left:443px;top:344px;font-size:19px">Comunicação e Colaboração</div>
+  <div class="a" style="left:786px;top:343px;width:427px;height:25px;background:#DCE3EC;border-radius:6px"></div>
+  <div class="a shadow" style="left:786px;top:343px;width:312px;height:25px;background:var(--purple);border-radius:6px"></div>
+  <div class="a b" style="left:1277px;top:345px;font-size:18px;color:var(--purple)">73.3%</div>
+
+  <div class="a b" style="left:443px;top:429px;font-size:19px">Autonomia e Liderança</div>
+  <div class="a" style="left:786px;top:428px;width:427px;height:25px;background:#DCE3EC;border-radius:6px"></div>
+  <div class="a shadow" style="left:786px;top:428px;width:311px;height:25px;background:var(--orange);border-radius:6px"></div>
+  <div class="a b" style="left:1277px;top:430px;font-size:18px;color:var(--orange)">72.9%</div>
+
+  <div class="a abar" style="left:81px;top:551px;height:143px;background:var(--orange)"></div>
+  <div class="a shadow" style="left:86px;top:551px;width:411px;height:143px;background:var(--bg-orange);border-radius:34px"></div>
+  <div class="a b" style="left:110px;top:574px;font-size:20px">FATORES CRÍTICOS (62%)</div>
+  <div class="a" style="left:110px;top:619px;width:370px;font-size:15px;line-height:21px">Colaboração • necessidade de atalhos • resolução sem escalonamento.</div>
+
+  <div class="a abar" style="left:519px;top:551px;height:143px;background:var(--teal)"></div>
+  <div class="a shadow" style="left:524px;top:551px;width:410px;height:143px;background:var(--bg-teal);border-radius:34px"></div>
+  <div class="a b" style="left:547px;top:574px;font-size:20px">TEMAS ABERTOS</div>
+  <div class="a" style="left:547px;top:619px;width:370px;font-size:15px;line-height:21px">Comunicação, alinhamento, integração e construção conjunta.</div>
+
+  <div class="a abar" style="left:955px;top:551px;height:143px;background:var(--purple)"></div>
+  <div class="a shadow" style="left:960px;top:551px;width:411px;height:143px;background:var(--bg-purple);border-radius:34px"></div>
+  <div class="a b" style="left:984px;top:574px;font-size:20px">IMPLICAÇÃO</div>
+  <div class="a" style="left:984px;top:619px;width:350px;font-size:15px;line-height:21px">A oportunidade é fortalecer a forma de trabalhar em conjunto — não apenas adicionar ferramentas.</div>
+  <div class="a pg" style="left:1378px;right:auto">3</div>
+</section></div>
+
+<!-- 4. MODELO OPERACIONAL -->
+<div class="frame"><section class="slide">
+  <div class="a title">Modelo operacional: da demanda ao resultado</div>
+  <div class="a sub">Fluxo padrão para qualquer desafio admitido na carteira</div>
+  <div class="a rule"></div>
+
+  <div class="a shadow" style="left:60px;top:218px;width:246px;height:246px;background:var(--card);border-radius:40px"></div>
+  <div class="a c b shadow" style="left:60px;top:218px;width:246px;height:55px;line-height:55px;background:var(--blue);color:#fff;border-radius:14px 14px 4px 4px;font-size:20px">1. CAPTAR</div>
+  <div class="a" style="left:99px;top:290px;width:190px;font-size:17px;line-height:25px">Ex: Demanda da gerência; desvio de indicador; Processo estratégico; Risco estratégico; Gargalos de Projetos</div>
+
+  <div class="a shadow" style="left:340px;top:218px;width:247px;height:246px;background:var(--card);border-radius:40px"></div>
+  <div class="a c b shadow" style="left:340px;top:218px;width:247px;height:55px;line-height:55px;background:var(--teal);color:#fff;border-radius:14px 14px 4px 4px;font-size:20px">2. PRIORIZAR</div>
+  <div class="a c" style="left:340px;width:247px;top:283px;font-size:15px;line-height:20px">Critérios e Peso:</div>
+  <ul class="a" style="left:352px;top:308px;list-style:none;font-size:15.5px;line-height:25px;width:230px">
+    <li>➢ Criticidade 35%</li><li>➢ Alinhamento estratégico 30%</li><li>➢ Urgência 20%</li><li>➢ Viabilidade 15%.</li></ul>
+  <div class="a c" style="left:340px;width:247px;top:419px;font-size:15px;line-height:20px">Escala de 1 a 5 na Matriz</div>
+
+  <div class="a shadow" style="left:621px;top:218px;width:246px;height:246px;background:var(--card);border-radius:40px"></div>
+  <div class="a c b shadow" style="left:621px;top:218px;width:246px;height:55px;line-height:55px;background:var(--purple);color:#fff;border-radius:14px 14px 4px 4px;font-size:20px">3. MOBILIZAR</div>
+  <div class="a c" style="left:636px;top:302px;width:216px;font-size:17px;line-height:25px">Formar Squad com no mínimo 2 pessoas em cada frente de atuação, envolvendo no mínimo 2 disciplinas diferentes</div>
+
+  <div class="a shadow" style="left:901px;top:218px;width:247px;height:246px;background:var(--card);border-radius:40px"></div>
+  <div class="a c b shadow" style="left:901px;top:218px;width:247px;height:55px;line-height:55px;background:var(--orange);color:#fff;border-radius:14px 14px 4px 4px;font-size:20px">4. EXECUTAR</div>
+  <div class="a c" style="left:916px;top:302px;width:217px;font-size:17px;line-height:25px">Diagnosticar, elaborar planos de ação, Realizar Tesre Prático, Validar e Documentar.</div>
+
+  <div class="a shadow" style="left:1182px;top:218px;width:246px;height:246px;background:var(--card);border-radius:40px"></div>
+  <div class="a c b shadow" style="left:1182px;top:218px;width:246px;height:55px;line-height:55px;background:var(--green);color:#fff;border-radius:14px 14px 4px 4px;font-size:20px">5. VALIDAR</div>
+  <div class="a c" style="left:1214px;top:299px;width:182px;font-size:17px;line-height:25px">Obter aceite da gerência, resultado registrado e aprendizado disseminado.</div>
+
+  <div class="a b" style="left:316px;top:318px;font-size:26px;color:var(--muted)">›</div>
+  <div class="a b" style="left:596px;top:318px;font-size:26px;color:var(--muted)">›</div>
+  <div class="a b" style="left:876px;top:318px;font-size:26px;color:var(--muted)">›</div>
+  <div class="a b" style="left:1158px;top:318px;font-size:26px;color:var(--muted)">›</div>
+
+  <div class="a c b shadow" style="left:87px;top:530px;width:629px;height:115px;line-height:115px;background:var(--bg-teal);color:var(--green);border-radius:30px;font-size:24px">RESOLVEU? Validar • fechar • compartilhar</div>
+  <div class="a c b shadow" style="left:742px;top:530px;width:629px;height:115px;background:var(--bg-orange);color:var(--orange);border-radius:30px;font-size:24px;line-height:31px;padding:29px 50px">BLOQUEOU? Escalonar com opções e decisão requerida após alinhamento com a liderança</div>
+
+  <div class="a c b" style="left:0;width:1462px;top:702px;font-size:17px">Regra de foco: até 2 demandas ativas no piloto; horizonte-alvo de até 15 dias úteis para ações rápidas.</div>
+  <div class="a pg" style="left:1378px;right:auto">4</div>
+</section></div>
+
+<!-- 5. ESCOPO -->
+<div class="frame"><section class="slide">
+  <div class="a title">Escopo executável por frente</div>
+  <div class="a sub">Cada disciplina contribui com entregas específicas — trabalhando em conjunto no desafio</div>
+  <div class="a rule"></div>
+
+  <div class="a shadow" style="left:65px;top:169px;width:650px;height:246px;background:var(--card);border-radius:14px 14px 70px 70px"></div>
+  <div class="a b shadow" style="left:65px;top:169px;width:650px;height:52px;line-height:52px;padding-left:24px;background:var(--blue);color:#fff;border-radius:14px;font-size:20px">PLANEJAMENTO ESTRATÉGICO</div>
+  <ul class="a bul" style="left:90px;top:240px;font-size:16.5px;line-height:27px;width:600px">
+    <li>Traduzir prioridade estratégica em desafio claro.</li><li>Definir resultado esperado e alinhamento ao negócio.</li><li>Conectar solução a metas e fóruns existentes.</li><li>Entregável: ficha do desafio + benefício esperado.</li></ul>
+
+  <div class="a shadow" style="left:748px;top:169px;width:650px;height:246px;background:var(--card);border-radius:14px 14px 70px 70px"></div>
+  <div class="a b shadow" style="left:748px;top:169px;width:650px;height:52px;line-height:52px;padding-left:24px;background:var(--green);color:#fff;border-radius:14px;font-size:20px">GESTÃO POR PROCESSOS</div>
+  <ul class="a bul" style="left:773px;top:240px;font-size:16.5px;line-height:27px;width:600px">
+    <li>Mapear o fluxo atual e o ponto de atrito.</li><li>Identificar causa-raiz, retrabalho e controles necessários.</li><li>Desenhar/testar melhoria simples e segura.</li><li>Entregável: fluxo ajustado + padrão de trabalho.</li></ul>
+
+  <div class="a shadow" style="left:65px;top:447px;width:650px;height:246px;background:var(--card);border-radius:14px 14px 70px 70px"></div>
+  <div class="a b shadow" style="left:65px;top:447px;width:650px;height:52px;line-height:52px;padding-left:24px;background:var(--purple);color:#fff;border-radius:14px;font-size:20px">INDICADORES &amp; PERFORMANCE</div>
+  <ul class="a bul" style="left:90px;top:518px;font-size:16.5px;line-height:27px;width:600px">
+    <li>Validar definição, fonte, fórmula e baseline.</li><li>Quantificar impacto e acompanhar resultado.</li><li>Criar regra de monitoramento e evidência.</li><li>Entregável: indicador validado + antes/depois.</li></ul>
+
+  <div class="a shadow" style="left:748px;top:447px;width:650px;height:246px;background:var(--card);border-radius:14px 14px 70px 70px"></div>
+  <div class="a b shadow" style="left:748px;top:447px;width:650px;height:52px;line-height:52px;padding-left:24px;background:var(--orange);color:#fff;border-radius:14px;font-size:20px">GESTÃO DE PROJETOS</div>
+  <ul class="a bul" style="left:773px;top:518px;font-size:16.5px;line-height:27px;width:600px">
+    <li>Organizar plano de ação, dono, prazo e dependências.</li><li>Gerir riscos, impedimentos e decisões pendentes.</li><li>Aplicar quadro visual e cadência de acompanhamento.</li><li>Entregável: plano curto + log de decisões.</li></ul>
+
+  <div class="a c b" style="left:0;width:1462px;top:754px;font-size:16px;color:var(--red)">Fora do escopo do núcleo: substituir donos de processo, assumir projetos grandes ou decidir fora das alçadas.</div>
+  <div class="a pg" style="left:1378px;right:auto">5</div>
+</section></div>
+
+<!-- 6. ORGANIZAÇÃO -->
+<div class="frame"><section class="slide">
+  <div class="a title">Como organizar as 10 pessoas</div>
+  <div class="a sub">Papéis funcionais propostos; ajustar conforme competências e disponibilidade real</div>
+  <div class="a rule"></div>
+
+  <div class="a abar" style="left:87px;top:180px;width:17px;height:110px;background:var(--blue)"></div>
+  <div class="a shadow" style="left:104px;top:180px;width:769px;height:110px;background:var(--card);border-radius:0 24px 24px 0"></div>
+  <div class="a b" style="left:132px;top:202px;font-size:22px">1 a 2 pessoas • Coordenação &amp; priorização</div>
+  <div class="a" style="left:132px;top:241px;font-size:17px">Conduzir ritos, manter carteira, priorizar e articular com gerências.</div>
+
+  <div class="a" style="left:87px;top:327px;width:17px;height:110px;background:var(--teal)"></div>
+  <div class="a shadow" style="left:104px;top:327px;width:769px;height:110px;background:var(--card);border-radius:0 24px 24px 0"></div>
+  <div class="a b" style="left:132px;top:349px;font-size:22px">2 a 4 pessoas • Referências técnicas</div>
+  <div class="a" style="left:132px;top:388px;font-size:17px">Uma referência por disciplina; entram conforme a necessidade do desafio.</div>
+
+  <div class="a" style="left:87px;top:475px;width:17px;height:110px;background:var(--purple)"></div>
+  <div class="a shadow" style="left:104px;top:475px;width:769px;height:110px;background:var(--card);border-radius:0 24px 24px 0"></div>
+  <div class="a b" style="left:132px;top:497px;font-size:22px">2 a 4 pessoas • Execução &amp; integração</div>
+  <div class="a" style="left:132px;top:536px;font-size:17px">Análises, articulação, testes, registro e disseminação; podem liderar desafios.</div>
+
+  <div class="a shadow" style="left:928px;top:180px;width:437px;height:404px;background:var(--navy);border-radius:80px"></div>
+  <div class="a c b" style="left:928px;width:437px;top:219px;font-size:22px;color:#fff">PRINCÍPIOS DE GOVERNANÇA</div>
+  <ul class="a" style="left:1003px;top:285px;width:287px;list-style:none;color:#fff;font-size:16px;line-height:22px;text-align:justify">
+    <li style="margin-bottom:2px">• A gerência mantém a propriedade do processo e das decisões operacionais.</li>
+    <li style="margin-bottom:2px">• Cada desafio tem um líder e um critério de sucesso.</li>
+    <li style="margin-bottom:2px">• O núcleo atua dentro das alçadas existentes.</li>
+    <li>• &nbsp;Escalonar é governança, não fracasso.</li></ul>
+
+  <div class="a c b shadow" style="left:108px;top:655px;width:1224px;height:71px;line-height:71px;background:var(--bg-teal);color:var(--green);border-radius:20px;font-size:22px">Squad temporário por desafio: 2 – 4 pessoas em cada frente, preferencialmente multidisciplinar.</div>
+  <div class="a pg" style="left:1378px;right:auto">6</div>
+</section></div>
+
+<!-- 7. INDICADORES -->
+<div class="frame"><section class="slide">
+  <div class="a title">Indicadores de sucesso do mecanismo</div>
+  <div class="a sub">Metas sugeridas para o piloto — calibrar após estabelecer a linha de base</div>
+  <div class="a rule"></div>
+
+  <div class="a shadow" style="left:70px;top:174px;width:428px;height:198px;background:var(--card);border-radius:14px 14px 50px 50px"></div>
+  <div class="a" style="left:70px;top:174px;width:428px;height:14px;background:var(--teal)"></div>
+  <div class="a c b" style="left:70px;width:428px;top:209px;font-size:22px"><a class="lnk" href="https://app.scoreplan.com.br/maps/panel/5017">Resolução no prazo</a></div>
+  <div class="a c b" style="left:70px;width:428px;top:254px;font-size:40px;color:var(--teal)">≥ 80%</div>
+  <div class="a c" style="left:70px;width:428px;top:319px;font-size:13.5px;color:var(--muted)">Ações concluídos no prazo ÷ concluídos</div>
+
+  <div class="a shadow" style="left:535px;top:174px;width:426px;height:198px;background:var(--card);border-radius:14px 14px 50px 50px"></div>
+  <div class="a" style="left:535px;top:174px;width:426px;height:14px;background:var(--blue)"></div>
+  <div class="a c b" style="left:535px;width:426px;top:209px;font-size:22px"><a class="lnk" href="https://app.scoreplan.com.br/maps/panel/5017">Resolvido pelo núcleo</a></div>
+  <div class="a c b" style="left:535px;width:426px;top:254px;font-size:40px;color:var(--blue)">≥ 70%</div>
+  <div class="a c" style="left:535px;width:426px;top:319px;font-size:13.5px;color:var(--muted)">Ações resolvidos sem escalonamento ÷ concluídos</div>
+
+  <div class="a shadow" style="left:999px;top:174px;width:426px;height:198px;background:var(--card);border-radius:14px 14px 50px 50px"></div>
+  <div class="a" style="left:999px;top:174px;width:426px;height:14px;background:var(--purple)"></div>
+  <div class="a c b" style="left:999px;width:426px;top:209px;font-size:22px"><a class="lnk" href="https://app.scoreplan.com.br/maps/panel/5017">Tempo de resolução</a></div>
+  <div class="a c b" style="left:999px;width:426px;top:254px;font-size:40px;color:var(--purple)">≤ 15 dias úteis</div>
+  <div class="a c" style="left:999px;width:426px;top:319px;font-size:13.5px;color:var(--muted)">Mediana entre início e conclusão</div>
+
+  <div class="a shadow" style="left:70px;top:415px;width:428px;height:197px;background:var(--card);border-radius:14px 14px 50px 50px"></div>
+  <div class="a" style="left:70px;top:415px;width:428px;height:14px;background:var(--orange)"></div>
+  <div class="a c b" style="left:70px;width:428px;top:450px;font-size:22px"><a class="lnk" href="https://app.scoreplan.com.br/maps/panel/5017">Ações vencidas</a></div>
+  <div class="a c b" style="left:70px;width:428px;top:495px;font-size:40px;color:var(--orange)">≤ 10%</div>
+  <div class="a c" style="left:70px;width:428px;top:560px;font-size:13.5px;color:var(--muted)">Ações abertas vencidas ÷ ações abertas</div>
+
+  <div class="a shadow" style="left:535px;top:415px;width:426px;height:197px;background:var(--card);border-radius:14px 14px 50px 50px"></div>
+  <div class="a" style="left:535px;top:415px;width:426px;height:14px;background:var(--green)"></div>
+  <div class="a c b" style="left:535px;width:426px;top:450px;font-size:22px"><a class="lnk" href="https://app.scoreplan.com.br/maps/panel/5017">Aprendizado disseminado</a></div>
+  <div class="a c b" style="left:535px;width:426px;top:495px;font-size:40px;color:var(--teal)">≥ 90%</div>
+  <div class="a c" style="left:575px;width:346px;top:552px;font-size:13.5px;line-height:19px;color:var(--muted)">Desafios concluídos com lição compartilhada ÷ concluídos</div>
+
+  <div class="a shadow" style="left:999px;top:415px;width:426px;height:197px;background:var(--card);border-radius:14px 14px 50px 50px"></div>
+  <div class="a" style="left:999px;top:415px;width:426px;height:14px;background:var(--teal)"></div>
+  <div class="a c b" style="left:999px;width:426px;top:450px;font-size:22px"><a class="lnk" href="https://app.scoreplan.com.br/maps/panel/5017">Satisfação da gerência</a></div>
+  <div class="a c b" style="left:999px;width:426px;top:495px;font-size:40px;color:var(--teal)">≥ 4,0/5</div>
+  <div class="a c" style="left:999px;width:426px;top:560px;font-size:13.5px;color:var(--muted)">Avaliação após a entrega</div>
+
+  <div class="a c b" style="left:0;width:1462px;top:712px;font-size:16px;color:var(--red)">Não incentivar “não escalonar a qualquer custo”: escalonamento correto de risco ou decisão é sinal de boa governança.</div>
+  <div class="a pg" style="left:1378px;right:auto">8</div>
+</section></div>
+
+<!-- 8. CASE -->
+<div class="frame"><section class="slide">
+  <div class="a title"><a class="lnk" href="https://planner.cloud.microsoft/ui/web/plan/g7ALZ6iaV0qeNPynOzYYOWUAADVQ/view/board?tid=7cd6f9ac-0a8f-4489-8ecb-df57ea104e76">Primeiro Case: Política de Sinistro não executada</a></div>
+  <div class="a sub">Painel diagnóstico das irregularidades na aplicação da Política de Gestão de Sinistro</div>
+  <div class="a rule"></div>
+
+  <div class="a" style="left:70px;top:169px;width:32px;height:410px;background:var(--blue)"></div>
+  <div class="a shadow" style="left:90px;top:169px;width:292px;height:410px;background:var(--bg-blue);border-radius:0 44px 44px 44px"></div>
+  <div class="a b" style="left:108px;top:193px;font-size:20px">SITUAÇÃO</div>
+  <div class="a" style="left:108px;top:222px;width:260px;font-size:15px;line-height:21px">R$ 392 mil realizados em perdas por descontos não aplicados em folha de pagamentos no caso de sinistros com culpa do condutor.</div>
+
+  <div class="a" style="left:398px;top:169px;width:32px;height:410px;background:var(--purple)"></div>
+  <div class="a shadow" style="left:418px;top:169px;width:292px;height:410px;background:var(--bg-purple);border-radius:0 44px 44px 44px"></div>
+  <div class="a b" style="left:436px;top:196px;font-size:20px">DIAGNÓSTICO INICIAL</div>
+  <ul class="a" style="left:436px;top:227px;width:262px;list-style:none;font-size:14.8px;line-height:21px">
+    <li style="padding-left:20px;text-indent:-20px;margin-bottom:5px">-&nbsp;&nbsp;&nbsp;Ausência de ações do Comitê de Sinistros</li>
+    <li style="padding-left:20px;text-indent:-20px;margin-bottom:5px">-&nbsp;&nbsp;&nbsp;Impossibilidade de desconto em folha por falta de margem</li>
+    <li style="padding-left:20px;text-indent:-20px;margin-bottom:5px">-&nbsp;&nbsp;&nbsp;Ausência de papéis e responsabilidades</li>
+    <li style="padding-left:20px;text-indent:-20px;margin-bottom:5px">-&nbsp;&nbsp;&nbsp;Ausência de parâmetros específicos de desconto em folha</li>
+    <li style="padding-left:20px;text-indent:-20px;margin-bottom:5px">-&nbsp;&nbsp;&nbsp;Dados dos sinistros não estão chegando ao setor de Adm de Pessoal</li>
+    <li style="padding-left:20px;text-indent:-20px">-&nbsp;&nbsp;&nbsp;Ausência de indicadores de rotatividade e ciência da informação.</li></ul>
+
+  <div class="a" style="left:726px;top:169px;width:32px;height:410px;background:var(--teal)"></div>
+  <div class="a shadow" style="left:746px;top:169px;width:292px;height:410px;background:var(--bg-teal);border-radius:0 44px 44px 44px"></div>
+  <div class="a b" style="left:764px;top:193px;font-size:20px">INTERVENÇÃO</div>
+  <div class="a" style="left:764px;top:236px;width:262px;font-size:14.8px;line-height:21px;text-align:justify">Estratégia de Atuação:<br><div style="margin-top:6px">Atacar a falta de execução das ações do Comitê de Sinistro, capturando e analisando os dados junto à Gerência de Frotas ATM, e posteriormente disseminar e alinhar as informações junto ao time de Adm. De Pessoal (Gerência de TH). Ao mapear e entender os gaps será possível propor as soluções necessárias para as gerências em questão.</div></div>
+
+  <div class="a" style="left:1054px;top:169px;width:32px;height:410px;background:var(--orange)"></div>
+  <div class="a shadow" style="left:1074px;top:169px;width:308px;height:410px;background:var(--bg-orange);border-radius:0 44px 44px 44px"></div>
+  <div class="a b" style="left:1092px;top:193px;font-size:20px">RESULTADO ESPERADO</div>
+  <div class="a" style="left:1092px;top:236px;width:270px;font-size:14.8px;line-height:21px">Critérios de Sucesso da Iniciativa:
+    <ul class="bul" style="margin-top:4px"><li style="margin-bottom:5px">Retorno das operações do Comitê de Sinistro;</li><li>Descontos de sinistros realizados em Folha de Pagamento;</li></ul></div>
+
+  <div class="a c b" style="left:0;width:1462px;top:599px;font-size:20px">SPRINT DE 15 DIAS ÚTEIS</div>
+
+  <div class="a shadow" style="left:70px;top:632px;width:252px;height:178px;background:var(--card);border-radius:34px"></div>
+  <div class="a c b" style="left:70px;width:252px;top:650px;font-size:20px;color:var(--teal)">03/11 a 06/11</div>
+  <div class="a" style="left:88px;top:690px;width:218px;font-size:13px;line-height:18px;text-align:justify">Ação: Mapeamento diagnóstico dos dados e informações das gerências de Frotas e Ativos de Mercado e Comitê de Sinistro</div>
+  <div class="a c b" style="left:70px;width:252px;top:778px;font-size:15.5px;color:var(--teal)">Equipe de Campo</div>
+
+  <div class="a shadow" style="left:349px;top:632px;width:252px;height:178px;background:var(--card);border-radius:34px"></div>
+  <div class="a c b" style="left:349px;width:252px;top:650px;font-size:20px;color:var(--teal)"><a class="lnk" href="Ishikawa_6M_Gestao_Sinistros.html">09/11 a 11/11</a></div>
+  <div class="a" style="left:367px;top:690px;width:218px;font-size:13px;line-height:18px;text-align:justify">Ação: Realizar as análises de causa dos gaps e problemas coletados pela equipe de campo e propor melhorias e soluções</div>
+  <div class="a c b" style="left:349px;width:252px;top:778px;font-size:15.5px;color:var(--teal)">Equipe Técnica</div>
+
+  <div class="a shadow" style="left:627px;top:632px;width:252px;height:178px;background:var(--card);border-radius:34px"></div>
+  <div class="a c b" style="left:627px;width:252px;top:650px;font-size:20px;color:var(--teal)">12/11 a 17/11</div>
+  <div class="a" style="left:645px;top:690px;width:218px;font-size:13px;line-height:18px;text-align:justify">Testar as soluções e melhorias propostas na execução da política junto as Gerências de Frotas e ATM e Talentos Humanos.</div>
+  <div class="a c b" style="left:627px;width:252px;top:770px;font-size:14px;line-height:15px;color:var(--teal)">Equipe de Campo<br>+ Equipe Técnica</div>
+
+  <div class="a shadow" style="left:905px;top:632px;width:252px;height:178px;background:var(--card);border-radius:34px"></div>
+  <div class="a c b" style="left:905px;width:252px;top:650px;font-size:20px;color:var(--teal)">17/11 a 18/11</div>
+  <div class="a" style="left:923px;top:690px;width:218px;font-size:13px;line-height:18px;text-align:justify">Validar as soluções com as gerências de Frotas e Ativos de Mercado, Talentos Humanos e Comitê de Sinistro.</div>
+  <div class="a c b" style="left:905px;width:252px;top:778px;font-size:15.5px;color:var(--teal)">Equipe de Campo</div>
+
+  <div class="a shadow" style="left:1182px;top:632px;width:243px;height:178px;background:var(--card);border-radius:34px"></div>
+  <div class="a c b" style="left:1182px;width:243px;top:650px;font-size:20px;color:var(--teal)">23/11</div>
+  <div class="a c" style="left:1200px;top:690px;width:207px;font-size:13px;line-height:18px">Documentar resultados e disseminar as gerências</div>
+  <div class="a c b" style="left:1182px;width:243px;top:778px;font-size:15.5px;color:var(--teal)">Equipe Técnica</div>
+</section></div>
+
+<!-- 9. EQUIPE -->
+<div class="frame"><section class="slide">
+  <div class="a title">Equipe Multidisciplinar 1</div>
+  <div class="a sub">Papéis funcionais propostos; ajustar conforme competências e disponibilidade real</div>
+  <div class="a rule"></div>
+
+  <div class="a" style="left:87px;top:180px;width:17px;height:110px;background:var(--blue)"></div>
+  <div class="a shadow" style="left:104px;top:180px;width:769px;height:110px;background:var(--card);border-radius:0 24px 24px 0"></div>
+  <div class="a b" style="left:132px;top:202px;font-size:22px">Coordenação &amp; priorização</div>
+  <div class="a b" style="left:132px;top:241px;font-size:16.5px">✓ Ailton Quirino</div>
+
+  <div class="a" style="left:87px;top:327px;width:17px;height:175px;background:var(--teal)"></div>
+  <div class="a shadow" style="left:104px;top:327px;width:769px;height:175px;background:var(--card);border-radius:0 24px 24px 0"></div>
+  <div class="a b" style="left:132px;top:340px;font-size:22px">Referências técnicas</div>
+  <div class="a b" style="left:132px;top:378px;font-size:16.5px;line-height:28px">✓ Eduardo Santana – Indicadores e Performance<br>✓ Natália Rodrigues - PMO<br>✓ Rafaela Santos – Planejamento Estratégico<br>✓ Thayná Marques – Gestão por Processos</div>
+
+  <div class="a" style="left:87px;top:530px;width:17px;height:190px;background:var(--purple)"></div>
+  <div class="a shadow" style="left:104px;top:530px;width:769px;height:190px;background:var(--card);border-radius:0 24px 24px 0"></div>
+  <div class="a b" style="left:132px;top:552px;font-size:22px">Execução &amp; integração</div>
+  <div class="a b" style="left:132px;top:592px;font-size:16.5px;line-height:28px">✓ Camila Cardoso – Gestão por Processos<br>✓ Rodrigo Rosa – Gestão por Processos<br>✓ Leandro Alves - PMO<br>✓ Leonardo Barcelos – Estágio Governança</div>
+
+  <div class="a shadow" style="left:928px;top:180px;width:437px;height:404px;background:var(--navy);border-radius:80px"></div>
+  <div class="a c b" style="left:928px;width:437px;top:219px;font-size:22px;color:#fff">PRINCÍPIOS DE GOVERNANÇA</div>
+  <ul class="a" style="left:1003px;top:285px;width:287px;list-style:none;color:#fff;font-size:16px;line-height:22px;text-align:justify">
+    <li style="margin-bottom:2px">• A gerência mantém a propriedade do processo e das decisões operacionais.</li>
+    <li style="margin-bottom:2px">• Cada desafio tem um líder e um critério de sucesso.</li>
+    <li style="margin-bottom:2px">• O núcleo atua dentro das alçadas existentes.</li>
+    <li>• &nbsp;Escalonar é governança, não fracasso.</li></ul>
+
+  <div class="a c b shadow" style="left:108px;top:739px;width:1224px;height:72px;line-height:72px;background:var(--bg-teal);color:var(--green);border-radius:20px;font-size:22px">Squad temporário por desafio: 2 – 4 pessoas em cada frente, preferencialmente multidisciplinar.</div>
+  <div class="a pg" style="left:1378px;right:auto;top:760px">6</div>
+</section></div>
+
+<!-- 10. RITUAIS -->
+<div class="frame"><section class="slide">
+  <div class="a title">Rituais e regras de funcionamento</div>
+  <div class="a sub">O mínimo de governança para sustentar ritmo sem criar burocracia</div>
+  <div class="a rule"></div>
+
+  <div class="a shadow" style="left:76px;top:196px;width:415px;height:273px;background:var(--card);border-radius:14px 14px 50px 50px"></div>
+  <div class="a c b shadow" style="left:76px;top:196px;width:415px;height:55px;line-height:55px;background:var(--blue);color:#fff;border-radius:14px;font-size:18px">SEMANAL • 15 MIN</div>
+  <div class="a c b" style="left:76px;width:415px;top:285px;font-size:24px">Check-in de execução</div>
+  <div class="a c b" style="left:76px;width:415px;top:345px;font-size:16px;line-height:24px">05/11/2026 – 08h30 as 09h00<br>12/11/2026 – 08h30 as 09h00</div>
+
+  <div class="a shadow" style="left:535px;top:196px;width:415px;height:273px;background:var(--card);border-radius:14px 14px 50px 50px"></div>
+  <div class="a c b shadow" style="left:535px;top:196px;width:415px;height:55px;line-height:55px;background:var(--teal);color:#fff;border-radius:14px;font-size:18px">MENSAL • 60–90 MIN</div>
+  <div class="a c b" style="left:535px;width:415px;top:262px;font-size:24px;line-height:36px">Fórum de desafios<br>(Análise Crítica)</div>
+  <div class="a c b" style="left:535px;width:415px;top:364px;font-size:16px">10/11/2026 – 08h00 as 12h00</div>
+
+  <div class="a shadow" style="left:993px;top:196px;width:415px;height:273px;background:var(--card);border-radius:14px 14px 50px 50px"></div>
+  <div class="a c b shadow" style="left:993px;top:196px;width:415px;height:55px;line-height:55px;background:var(--orange);color:#fff;border-radius:14px;font-size:18px">POR EXCEÇÃO</div>
+  <div class="a c b" style="left:993px;width:415px;top:285px;font-size:24px">Escalonamento</div>
+  <ul class="a bul b" style="left:1063px;top:331px;font-size:16px;line-height:28px;width:320px"><li>Gerência Frotas ATM</li><li>Gerência Talentos Humanos</li></ul>
+
+  <div class="a c b" style="left:0;width:1462px;top:543px;font-size:21px">NÍVEIS DE ESCALONAMENTO</div>
+
+  <div class="a shadow" style="left:87px;top:596px;width:410px;height:102px;background:var(--card);border-radius:30px"></div>
+  <div class="a c b" style="left:87px;width:410px;top:618px;font-size:19px;color:var(--green)">N1 • Núcleo</div>
+  <div class="a c" style="left:87px;width:410px;top:652px;font-size:13.5px">Equipe Multidisciplinar</div>
+
+  <div class="a shadow" style="left:540px;top:596px;width:410px;height:102px;background:var(--card);border-radius:30px"></div>
+  <div class="a c b" style="left:540px;width:410px;top:618px;font-size:19px;color:var(--blue)">N2 • Gerência</div>
+  <div class="a c" style="left:555px;width:380px;top:648px;font-size:13.5px;line-height:19px">Recursos, mudança operacional ou priorização; encaminhar em até 2 dias.</div>
+
+  <div class="a shadow" style="left:993px;top:596px;width:410px;height:102px;background:var(--card);border-radius:30px"></div>
+  <div class="a c b" style="left:993px;width:410px;top:618px;font-size:19px;color:var(--purple)">N3 • Executivo/Diretoria</div>
+  <div class="a c" style="left:1005px;width:386px;top:648px;font-size:13.5px;line-height:19px">Conflitos entre áreas, risco, investimento ou prioridade corporativa.</div>
+  <div class="a pg" style="left:1378px;right:auto">9</div>
+</section></div>
+
+<!-- 11. ENCERRAMENTO -->
+<div class="frame"><section class="slide dark">
+  <div class="a kicker">DESAFIO PROJETO MULTIDISCIPLINAR</div>
+  <div class="a cover-title">CONEXÃO<br>ESTRATÉGICA 10</div>
+  <div class="a c b shadow" style="left:499px;top:409px;width:458px;height:63px;line-height:63px;background:var(--teal);border-radius:10px;color:#fff;font-size:40px"><a href="https://teams.cloud.microsoft/l/channel/19%3AEapBxuKGM_5bHHdJnrG6dawTyD9hLWOIqysnrfTvQXE1%40thread.tacv2/Equipe%20Multidisciplinar?groupId=326b20f7-7a48-42e8-a045-bbb82ee7b1a3&amp;tenantId=7cd6f9ac-0a8f-4489-8ecb-df57ea104e76" style="display:block;color:inherit;text-decoration:none">LIÇÕES APRENDIDAS</a></div>
+  <div class="a stats">4 disciplinas<br>10 pessoas<br>1 só time</div>
+  <div class="a ring" style="left:1047px;top:113px;width:266px;height:266px;border-color:#009E94"></div>
+  <div class="a ring" style="left:1118px;top:184px;width:123px;height:123px;border-color:#226FBF"></div>
+  <div class="a ring" style="left:1249px;top:282px;width:90px;height:90px;border-color:#E8861F"></div>
+</section></div>
+
+<script>
+  // Escala cada slide (1456x819) para caber na largura da janela.
+  function fit(){
+    var w = Math.min(document.documentElement.clientWidth - 20, 1456);
+    var s = w / 1456;
+    document.querySelectorAll('.frame').forEach(function(f){
+      f.style.width = (1456 * s) + 'px';
+      f.style.height = (819 * s) + 'px';
+      f.firstElementChild.style.transform = 'scale(' + s + ')';
+    });
+  }
+  window.addEventListener('resize', fit);
+  fit();
+</script>
 </body>
 </html>
